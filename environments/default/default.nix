@@ -23,6 +23,7 @@ let
     "linters"
     "git"
     "gh"
+    "hunk"
     "just"
     "glow"
     "typst"

@@ -13,6 +13,7 @@ let
     "beads"
     "git"
     "gh"
+    "hunk"
   ];
 in
 {
