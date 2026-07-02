@@ -131,6 +131,9 @@ The Monarch environment must include Neovim in its default shell and Home
 Manager module selection, with `EDITOR`/`VISUAL` defaulting to `nvim` when not
 otherwise set.
 
+The Monarch environment must include Node.js in its default shell, including
+the `npm` and `npx` commands provided by `pkgs.nodejs`.
+
 The Monarch environment must keep persistent tool state below XDG locations and
 provides non-overriding defaults for `PI_CODING_AGENT_DIR`, `CODEX_HOME`,
 `GH_CONFIG_DIR`, and `CLAUDE_CONFIG_DIR` below `$XDG_STATE_HOME`.

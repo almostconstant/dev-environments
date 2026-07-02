@@ -5,6 +5,7 @@ let
     "bash"
     "tmux"
     "prompt"
+    "node"
     "python"
     "neovim"
     "codex"
