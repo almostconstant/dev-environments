@@ -29,13 +29,14 @@ nix develop ./environments/default#neovim
 Use from another repo:
 
 ```bash
-nix develop "github:jorgengundersen/dev-environments?dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?dir=environments/default"
 ```
 
-Pin to a known revision for reproducibility:
+Pin to a known tag or commit for reproducibility:
 
 ```bash
-nix develop "github:jorgengundersen/dev-environments/<commit-or-tag>?dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?ref=v0.3.0&dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?rev=<commit>&dir=environments/default"
 ```
 
 Use a local checkout from another project directory:

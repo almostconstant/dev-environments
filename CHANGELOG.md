@@ -101,10 +101,10 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 - Optional `apps.<system>.havn-session-prepare` startup hook for havn sessions.
 - Repository maintenance scripts and documented validation workflow.
 
-[Unreleased]: https://github.com/jorgengundersen/dev-environments/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/jorgengundersen/dev-environments/releases/tag/v0.3.0
-[0.2.0]: https://github.com/jorgengundersen/dev-environments/releases/tag/v0.2.0
-[0.1.3]: https://github.com/jorgengundersen/dev-environments/releases/tag/v0.1.3
-[0.1.2]: https://github.com/jorgengundersen/dev-environments/releases/tag/v0.1.2
-[0.1.1]: https://github.com/jorgengundersen/dev-environments/releases/tag/v0.1.1
-[0.1.0]: https://github.com/jorgengundersen/dev-environments/releases/tag/v0.1.0
+[Unreleased]: https://codeberg.org/almostconstant/dev-environments/compare/v0.3.0...main
+[0.3.0]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.3.0
+[0.2.0]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.2.0
+[0.1.3]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.1.3
+[0.1.2]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.1.2
+[0.1.1]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.1.1
+[0.1.0]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.1.0

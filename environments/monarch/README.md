@@ -10,16 +10,23 @@ From this repository checkout:
 MONARCH_DEVENV_FLAKE=./environments/monarch
 ```
 
-From GitHub, pin to an immutable tag or commit for reproducibility:
+From Codeberg, pin to an immutable tag or commit for reproducibility:
 
 ```bash
-MONARCH_DEVENV_FLAKE="github:jorgengundersen/dev-environments/<commit-or-tag>?dir=environments/monarch"
+MONARCH_DEVENV_FLAKE="git+https://codeberg.org/almostconstant/dev-environments.git?ref=v0.3.0&dir=environments/monarch"
+MONARCH_DEVENV_FLAKE="git+https://codeberg.org/almostconstant/dev-environments.git?rev=<commit>&dir=environments/monarch"
 ```
 
 For moving-tip testing on the default branch:
 
 ```bash
-MONARCH_DEVENV_FLAKE="github:jorgengundersen/dev-environments?dir=environments/monarch"
+MONARCH_DEVENV_FLAKE="git+https://codeberg.org/almostconstant/dev-environments.git?dir=environments/monarch"
+```
+
+Write-capable users can use the SSH form:
+
+```bash
+MONARCH_DEVENV_FLAKE="git+ssh://git@codeberg.org/almostconstant/dev-environments.git?dir=environments/monarch"
 ```
 
 ## Contract

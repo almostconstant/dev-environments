@@ -30,17 +30,18 @@ nix develop ./environments/default#playwright
 nix develop ./environments/default#just
 ```
 
-From another repo via GitHub:
+From another repo via Codeberg:
 
 ```bash
-nix develop "github:jorgengundersen/dev-environments?dir=environments/default"
-nix develop "github:jorgengundersen/dev-environments?dir=environments/default#go"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?dir=environments/default#go"
 ```
 
-Pin to a specific revision when you need reproducibility:
+Pin to a specific tag or commit when you need reproducibility:
 
 ```bash
-nix develop "github:jorgengundersen/dev-environments/<commit-or-tag>?dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?ref=v0.3.0&dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?rev=<commit>&dir=environments/default"
 ```
 
 See `docs/user-guide.md` for cross-repo usage patterns and how to create additional environment entrypoints.
@@ -50,7 +51,7 @@ See `docs/user-guide.md` for cross-repo usage patterns and how to create additio
 Use the Monarch environment flake:
 
 ```bash
-MONARCH_DEVENV_FLAKE="github:jorgengundersen/dev-environments?dir=environments/monarch"
+MONARCH_DEVENV_FLAKE="git+https://codeberg.org/almostconstant/dev-environments.git?dir=environments/monarch"
 nix develop "$MONARCH_DEVENV_FLAKE"
 nix run "$MONARCH_DEVENV_FLAKE#monarch-session-prepare"
 nix flake check "$MONARCH_DEVENV_FLAKE"
@@ -74,7 +75,7 @@ git describe --tags --always --dirty
 - Pin consumers to a tag (or commit) to avoid cache/debug ambiguity:
 
 ```bash
-nix develop "github:jorgengundersen/dev-environments/v0.1.0?dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?ref=v0.3.0&dir=environments/default"
 ```
 
 ## Repository Scripts
