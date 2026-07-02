@@ -114,6 +114,9 @@ Monarch Alpha usage:
 
 ```bash
 MONARCH_DEVENV_FLAKE="git+https://codeberg.org/almostconstant/dev-environments.git?dir=environments/monarch"
+MONARCH_DEVENV_FLAKE="git+https://codeberg.org/almostconstant/dev-environments.git?ref=v0.3.0&dir=environments/monarch"
+MONARCH_DEVENV_FLAKE="git+https://codeberg.org/almostconstant/dev-environments.git?rev=<commit>&dir=environments/monarch"
+MONARCH_DEVENV_FLAKE="git+ssh://git@codeberg.org/almostconstant/dev-environments.git?dir=environments/monarch"
 nix develop "$MONARCH_DEVENV_FLAKE"
 nix run "$MONARCH_DEVENV_FLAKE#monarch-session-prepare"
 nix flake check "$MONARCH_DEVENV_FLAKE"

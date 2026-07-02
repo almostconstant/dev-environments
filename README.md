@@ -76,6 +76,7 @@ git describe --tags --always --dirty
 
 ```bash
 nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?ref=v0.3.0&dir=environments/default"
+nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?rev=<commit>&dir=environments/default"
 ```
 
 ## Repository Scripts
