@@ -7,6 +7,7 @@ let
     "prompt"
     "node"
     "python"
+    "mermaid"
     "neovim"
     "codex"
     "pi"
