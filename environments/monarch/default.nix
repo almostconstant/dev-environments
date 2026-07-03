@@ -68,6 +68,7 @@ in
               procps
               util-linux
               openssh
+              bat
               python314
               uv
               monarchCli
