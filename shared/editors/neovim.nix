@@ -24,4 +24,7 @@ _:
       };
     };
 
+  # Keep the shared Home Manager module name stable; the realm owns init.lua.
+  flake.homeModules.neovim = { };
+
 }
