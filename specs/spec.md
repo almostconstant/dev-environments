@@ -147,6 +147,10 @@ The Monarch environment must include `$MONARCH_REALM_ROOT/.monarch/bin` and
 container-installed shortcuts remain available in interactive and Nix
 development shells.
 
+On Linux, the Python development shell must configure `NIX_LD` and
+`NIX_LD_LIBRARY_PATH` so standalone manylinux executables installed by Python
+package managers can use the realm runtime's `nix-ld` compatibility shim.
+
 The Monarch environment must provide Python 3.14 and a `monarch` command on
 `PATH`. The `monarch` command must run the live mounted Monarch Alpha source at
 `/workspace/monarch-alpha`, store its uv project environment outside the
