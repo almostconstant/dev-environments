@@ -12,6 +12,8 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ### Fixed
 
+- Configured Linux Python shells for the realm's `nix-ld` shim so standalone
+  manylinux executables installed by Python package managers can start.
 - Wrapped the Neovim dev shell binary with the plugin runtime required by the Home Manager Neovim config so LSP configs are available when it shadows the Home Manager
   profile wrapper, and migrated the LSP setup to `vim.lsp.enable`.
 
