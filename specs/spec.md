@@ -134,6 +134,8 @@ otherwise set.
 The Monarch environment must include Node.js in its default shell, including
 the `npm` and `npx` commands provided by `pkgs.nodejs`.
 
+The Monarch environment must include Herdr in its default shell.
+
 The Monarch environment must include `bat` in its default shell.
 
 The Monarch environment must include Mermaid CLI in its default shell.
