@@ -11,6 +11,7 @@ let
     "neovim"
     "codex"
     "pi"
+    "herdr"
     "dolt"
     "beads"
     "git"
