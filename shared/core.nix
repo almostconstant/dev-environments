@@ -7,7 +7,6 @@
         packages =
           with pkgs;
           [
-            bubblewrap
             less
             jq
             yq
@@ -19,6 +18,7 @@
             unzip
           ]
           ++ lib.optionals pkgs.stdenv.isLinux [
+            bubblewrap
             iputils
           ];
       };
