@@ -3,23 +3,23 @@ _:
   perSystem =
     { pkgs, system, ... }:
     let
-      version = "0.9.5";
+      version = "0.17.7";
       sources = {
         x86_64-linux = {
           package = "hunkdiff-linux-x64";
-          hash = "sha512-g92wz2I3TOMAMAzEtythiprTeGo+RU+OvLir5359hXLJpNVfQOw6YbXXEvmSfhJgzBxMn5ZxcmXf5esnLkxcfQ==";
+          hash = "sha512-GzahwEN11INrihfvnzm5SYKTE1AP1/WtXlCAUTILxclsWgGD9fc4jSKztQLyHCpBnL2gDvadDHppseiRoL3PAQ==";
         };
         aarch64-linux = {
           package = "hunkdiff-linux-arm64";
-          hash = "sha512-FQkGV7cT6a6qeREnwk7rU9CIKfv86NWL0ZJGvpzvHmcpOvgH8TcNIhgmntroaxTVWnxBvpTCaOKNMyZ/8P7iow==";
+          hash = "sha512-KGYMKcpokoXclzDszj7BvPM6sUFmcmeqz9jvR2pZOy7jjLcm0FSSSRbK+yv8tegxrm3vM0dMcClZp1A/mt1MAQ==";
         };
         x86_64-darwin = {
           package = "hunkdiff-darwin-x64";
-          hash = "sha512-s45rICBwFq/V68/jJz0rjkwMwKxyOV2tLg4XE7IzVk+czyGhl9gZSW7oae8pj1Ei1GFKJFVUvqw3w/pqqjka3w==";
+          hash = "sha512-0INwOjd/9GVSuLeLSVIEbuf9NpguUfLmC3JEj9mU6o3o4OcZldnln7xTehZldYI3dLiqU1bpuaTuY4+2KpLlWw==";
         };
         aarch64-darwin = {
           package = "hunkdiff-darwin-arm64";
-          hash = "sha512-rddb6hy075BoQmbQSu7fnFCIiBiyIE55SfKdKefizyVKphrGAdcRX8uL/teAkXH6fnNvUwEDCMUsByNU4RrSWQ==";
+          hash = "sha512-uKmYRZa7koBlZvrnzvkBpPq7to05pHq9tUNaztwwPj2pJtvHNBVL7HSshu5ZG4MqIJYdW40LWPeowK0AHcAing==";
         };
       };
       source = sources.${system} or (throw "hunk is not packaged for ${system}");
