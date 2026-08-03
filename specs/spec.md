@@ -33,6 +33,8 @@ Each module may expose:
 
 Modules must remain evaluation-safe across supported systems.
 
+The core shell must expose Bubblewrap and `iputils` only on Linux.
+
 ### 2) Environment Entrypoint Layer
 
 Each environment is a self-contained subflake in `environments/<name>/`.
