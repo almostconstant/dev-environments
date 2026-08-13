@@ -78,6 +78,10 @@ In `environments/default/home.nix`, `username` and `homeDirectory` are derived f
 
 For the default environment, baseline Bash behavior is declared in `shared/shell/bash.nix` for broad reuse, while default-specific Bash behavior is declared in `environments/default/bash.nix`.
 
+The Monarch environment must not select `flake.homeModules.git`; each Realm
+owns its global Git configuration outside Home Manager. Its composed shell must
+still provide Git, Delta, GnuPG, and GitHub CLI.
+
 Editor modules that expose both a dev shell and Home Manager configuration must
 keep their shell runtime aligned with the Home Manager configuration. In
 particular, `devShells.neovim` must provide the Neovim plugins required by the
