@@ -70,6 +70,7 @@ in
               procps
               util-linux
               openssh
+              gnupg
               bat
               python314
               uv

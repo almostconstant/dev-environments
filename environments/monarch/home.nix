@@ -8,7 +8,6 @@ let
     "tmux"
     "prompt"
     "neovim"
-    "git"
     "gh"
     "pi"
     "codex"
