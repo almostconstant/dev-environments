@@ -145,6 +145,17 @@ The Monarch environment must include Herdr in its default shell.
 The default and Monarch environments must include the Hunk review CLI from
 their pinned `llm-agents` input in their default shells.
 
+On supported Linux systems, the default and Monarch environments must expose
+`nv` as an additive, explicitly invoked editor from a revision-pinned nv source
+using nv's `nv.nix` package contract. This must not replace the existing
+`nvim` package or change `EDITOR`/`VISUAL`. Runtime configuration remains a
+persistent writable nv checkout linked manually at
+`${XDG_CONFIG_HOME:-$HOME/.config}/nv`; environment activation must not run nv's
+host profile installer or overwrite an existing config path. Plugin and parser
+bootstrap, persistent XDG data/state, and package/config compatibility updates
+remain explicit operator actions. macOS runtime support, immutable config
+packaging, cold-offline bootstrap, and nv repository changes are out of scope.
+
 The Monarch environment must include `bat` in its default shell.
 
 The Monarch environment must include Mermaid CLI in its default shell.
