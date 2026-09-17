@@ -13,6 +13,10 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
+    nv = {
+      url = "git+https://codeberg.org/almostconstant/nv.git?rev=9edb3bc0a133411e0adfdf5b22456541e8492d88";
+      flake = false;
+    };
   };
 
   outputs =

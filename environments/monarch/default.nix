@@ -9,6 +9,7 @@ let
     "python"
     "mermaid"
     "neovim"
+    "nv"
     "codex"
     "pi"
     "herdr"

@@ -179,6 +179,23 @@
         "type": "github"
       }
     },
+    "nv": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789637778,
+        "narHash": "sha256-Uc3CfuQpOcgsbvzZyoz3kAxOVpwv9WuakUkWkcJXpbc=",
+        "ref": "refs/heads/main",
+        "rev": "9edb3bc0a133411e0adfdf5b22456541e8492d88",
+        "revCount": 51,
+        "type": "git",
+        "url": "https://codeberg.org/almostconstant/nv.git"
+      },
+      "original": {
+        "rev": "9edb3bc0a133411e0adfdf5b22456541e8492d88",
+        "type": "git",
+        "url": "https://codeberg.org/almostconstant/nv.git"
+      }
+    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -186,7 +203,8 @@
         "import-tree": "import-tree",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "nv": "nv"
       }
     },
     "systems": {

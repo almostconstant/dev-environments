@@ -1,40 +1,45 @@
-_:
-let
-  defaultProfile = [
-    "core"
-    "bash"
-    "tmux"
-    "prompt"
-    "fzf"
-    "go"
-    "rust"
-    "node"
-    "python"
-    "bun"
-    "neovim"
-    "claude"
-    "codex"
-    "copilot"
-    "pi"
-    "dolt"
-    "sqlite"
-    "duckdb"
-    "beads"
-    "linters"
-    "git"
-    "gh"
-    "hunk"
-    "just"
-    "glow"
-    "typst"
-    "mermaid"
-    "opencode"
-  ];
-in
-{
+_: {
   perSystem =
-    { self', pkgs, ... }:
+    {
+      self',
+      pkgs,
+      system,
+      ...
+    }:
     let
+      defaultProfile = [
+        "core"
+        "bash"
+        "tmux"
+        "prompt"
+        "fzf"
+        "go"
+        "rust"
+        "node"
+        "python"
+        "bun"
+        "neovim"
+      ]
+      ++ pkgs.lib.optionals (builtins.match ".*-linux" system != null) [ "nv" ]
+      ++ [
+        "claude"
+        "codex"
+        "copilot"
+        "pi"
+        "dolt"
+        "sqlite"
+        "duckdb"
+        "beads"
+        "linters"
+        "git"
+        "gh"
+        "hunk"
+        "just"
+        "glow"
+        "typst"
+        "mermaid"
+        "opencode"
+      ];
       missingShells = builtins.filter (name: !(builtins.hasAttr name self'.devShells)) defaultProfile;
     in
     {
