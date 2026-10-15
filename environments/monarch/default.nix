@@ -11,6 +11,7 @@ let
     "neovim"
     "nv"
     "codex"
+    "opencode"
     "pi"
     "herdr"
     "dolt"
