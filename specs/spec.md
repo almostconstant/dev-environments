@@ -158,7 +158,7 @@ packaging, cold-offline bootstrap, and nv repository changes are out of scope.
 
 The Monarch environment must include `bat` in its default shell.
 
-The Monarch environment must include Mermaid CLI and Pandoc in its default shell.
+The Monarch environment must include Mermaid CLI, Pandoc, Typst, Poppler command-line tools, and QPDF in its default shell.
 
 The Monarch environment must keep persistent tool state below XDG locations and
 provides non-overriding defaults for `PI_CODING_AGENT_DIR`, `CODEX_HOME`,
