@@ -8,6 +8,7 @@ let
     "node"
     "python"
     "mermaid"
+    "pandoc"
     "neovim"
     "nv"
     "codex"
