@@ -66,6 +66,7 @@ in
 
             packages = with pkgs; [
               bashInteractive
+              ncurses
               coreutils
               findutils
               gnugrep
