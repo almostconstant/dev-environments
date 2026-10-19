@@ -158,6 +158,8 @@ packaging, cold-offline bootstrap, and nv repository changes are out of scope.
 
 The Monarch environment must include `bat` in its default shell.
 
+The Monarch environment must provide the `clear` command from `pkgs.ncurses` in its default shell.
+
 The Monarch environment must include Mermaid CLI, Pandoc, Typst, Poppler command-line tools, and QPDF in its default shell.
 
 The Monarch environment must keep persistent tool state below XDG locations and
