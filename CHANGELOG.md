@@ -12,6 +12,10 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ### Fixed
 
+- Isolated Monarch's Node.js, uv, Python, and CA selection on a security-fixed
+  nixpkgs revision. Pi now runs on the selected Node.js instead of bundled Bun,
+  and Monarch shells select the corrected CA bundle over inherited container
+  settings. Added a live regression check for all 14 compromised eMudhra chains.
 - Configured Linux Python shells for the realm's `nix-ld` shim so standalone
   manylinux executables installed by Python package managers can start.
 - Wrapped the Neovim dev shell binary with the plugin runtime required by the Home Manager Neovim config so LSP configs are available when it shadows the Home Manager
@@ -19,6 +23,8 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ### Removed
 
+- Removed the optional nv shell, build check, and source input from Monarch;
+  the default environment retains nv.
 - Removed repository-tracked Beads state and project-local Git hook configuration while keeping the Beads CLI available through Nix shells.
 
 ## [0.3.0] - 2026-06-08

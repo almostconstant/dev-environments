@@ -16,6 +16,7 @@ set -euo pipefail
 
 ## Available Scripts
 
+- `scripts/check-monarch-tls.sh` - Network-dependent certificate regression check; run with `nix run ./environments/monarch#check-monarch-tls` to select the candidate tools and CA bundle.
 - `scripts/check-default-flake.sh` - Run `nix flake check` for `environments/default`.
 - `scripts/check-environment-flakes.sh` - Run `nix flake check` for each flake in `environments/*`.
 - `scripts/format-nix.sh` - Format all tracked `.nix` files with `nixfmt`.

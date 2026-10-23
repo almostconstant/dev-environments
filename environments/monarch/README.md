@@ -51,6 +51,34 @@ Agent state resolves under `$XDG_STATE_HOME`:
 - `EDITOR=nvim`
 - `VISUAL=nvim`
 
+## TLS trust and runtime checks
+
+Monarch selects Node.js, uv, Python 3.14, and CA certificates from the pinned
+`nixpkgs-security` input in `flake.nix`. Other package selections are unchanged.
+Pi uses its upstream Node entry point on the selected Node.js runtime instead
+of the bundled Bun executable. Python uses the selected external CA bundle;
+its version alone does not determine whether its trust store is safe.
+
+The composed shell and the Node.js, Python, and Pi shells replace inherited
+`SSL_CERT_FILE` and `NIX_SSL_CERT_FILE` values with the selected CA bundle.
+Re-enter the environment after updating the checkout; existing processes keep
+their old executables and trust stores.
+
+Run the network-dependent regression check without activating Home Manager:
+
+```bash
+nix run ./environments/monarch#check-monarch-tls
+```
+
+This checks normal HTTPS and requires curl, Node, Pi's actual Node runtime,
+Python, and uv to reject all 14 published compromised eMudhra chains with
+certificate errors. DNS failures and timeouts fail the check, rather than
+counting as successful rejection. The uv check reads public package metadata;
+it does not install packages.
+
+This does not remediate Docker's system profile, existing virtual environments,
+third-party CA bundles such as certifi, or other standalone coding agents.
+
 ## Session preparation controls
 
 `monarch-session-prepare` builds and runs a platform-appropriate Home Manager
