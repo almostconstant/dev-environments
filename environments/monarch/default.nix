@@ -13,7 +13,6 @@ let
     "poppler"
     "qpdf"
     "neovim"
-    "nv"
     "codex"
     "opencode"
     "pi"

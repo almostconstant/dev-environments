@@ -47,7 +47,7 @@ nix develop "git+file:///absolute/path/to/dev-environments?dir=environments/defa
 
 Tip: prefer `./environments/default#name` or `git+file://...?...` URL forms for local work. Avoid `path:./environments/default#...` because it can resolve relative imports differently in pure evaluation mode.
 
-On Linux, default and Monarch shells also provide the explicit `nv` command
+On Linux, the default environment also provides the explicit `nv` command
 without replacing `nvim` or changing `EDITOR`/`VISUAL`. See [nv in persistent
 containers](nv.md) before first use; its configuration, plugins, and parsers
 require separate persistent setup.

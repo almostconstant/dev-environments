@@ -1,7 +1,8 @@
 # nv in persistent containers
 
-Supported Linux default and Monarch shells provide `nv` alongside minimal
-`nvim`. `nv` is explicit: `EDITOR` and `VISUAL` still default to `nvim`.
+Supported Linux default shells provide `nv` alongside minimal
+`nvim`. The Monarch default shell excludes `nv` and its bundled tooling.
+`nv` is explicit: `EDITOR` and `VISUAL` still default to `nvim`.
 
 The environment pins nv revision
 `9edb3bc0a133411e0adfdf5b22456541e8492d88` in each environment flake and uses
