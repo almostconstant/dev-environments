@@ -26,7 +26,12 @@ let
 in
 {
   perSystem =
-    { self', pkgs, ... }:
+    {
+      self',
+      pkgs,
+      monarchSecurity,
+      ...
+    }:
     let
       monarchProjectRoot = "/workspace/monarch-alpha";
       monarchCli = pkgs.writeShellScriptBin "monarch" ''
@@ -53,7 +58,7 @@ in
         export UV_LINK_MODE="''${UV_LINK_MODE:-copy}"
         export UV_PYTHON_DOWNLOADS=never
 
-        exec ${pkgs.uv}/bin/uv --project "$project_root" run --no-dev --python ${pkgs.python314}/bin/python3.14 monarch "$@"
+        exec ${monarchSecurity.uv}/bin/uv --project "$project_root" run --no-dev --python ${monarchSecurity.python314}/bin/python3.14 monarch "$@"
       '';
       missingShells = builtins.filter (name: !(builtins.hasAttr name self'.devShells)) defaultProfile;
     in
@@ -63,25 +68,29 @@ in
           pkgs.mkShell {
             inputsFrom = builtins.map (name: self'.devShells.${name}) defaultProfile;
 
-            packages = with pkgs; [
-              bashInteractive
-              ncurses
-              coreutils
-              findutils
-              gnugrep
-              gnused
-              gnutar
-              gzip
-              cacert
-              procps
-              util-linux
-              openssh
-              gnupg
-              bat
-              python314
-              uv
-              monarchCli
-            ];
+            packages =
+              with pkgs;
+              [
+                bashInteractive
+                ncurses
+                coreutils
+                findutils
+                gnugrep
+                gnused
+                gnutar
+                gzip
+                procps
+                util-linux
+                openssh
+                gnupg
+                bat
+                monarchCli
+              ]
+              ++ [
+                monarchSecurity.cacert
+                monarchSecurity.python314
+                monarchSecurity.uv
+              ];
 
             shellHook = ''
               hm_user="''${USER:-}"
@@ -101,6 +110,9 @@ in
                   break
                 fi
               done
+
+              export SSL_CERT_FILE=${monarchSecurity.cacert}/etc/ssl/certs/ca-bundle.crt
+              export NIX_SSL_CERT_FILE="$SSL_CERT_FILE"
 
               if [ -n "''${HOME:-}" ]; then
                 : "''${XDG_CONFIG_HOME:=$HOME/.config}"
@@ -148,7 +160,7 @@ in
         ${pkgs.gnugrep}/bin/grep -F '${monarchProjectRoot}' "$script" >/dev/null
         ${pkgs.gnugrep}/bin/grep -F 'UV_PROJECT_ENVIRONMENT' "$script" >/dev/null
         ${pkgs.gnugrep}/bin/grep -F 'UV_PYTHON_DOWNLOADS=never' "$script" >/dev/null
-        ${pkgs.coreutils}/bin/test -x "${pkgs.python314}/bin/python3.14"
+        ${pkgs.coreutils}/bin/test -x "${monarchSecurity.python314}/bin/python3.14"
 
         touch "$out"
       '';

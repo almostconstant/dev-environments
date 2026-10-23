@@ -11,6 +11,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # Channel tips lag the eMudhra fixes; isolate the patched runtime packages.
+    nixpkgs-security.url = "github:NixOS/nixpkgs/8e22aec24d4780569062db1ffd18a0ac69219b21";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
     home-manager = {
@@ -20,20 +22,17 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
-    nv = {
-      url = "git+https://codeberg.org/almostconstant/nv.git?rev=9edb3bc0a133411e0adfdf5b22456541e8492d88";
-      flake = false;
-    };
   };
 
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        (inputs.import-tree.matchNot ".*flake.*" ../../shared)
+        (inputs.import-tree.matchNot ".*(flake|/editors/nv\\.nix).*" ../../shared)
         ./home-modules.nix
         ./home.nix
         ./default.nix
+        ./tls.nix
       ];
 
       systems = [
