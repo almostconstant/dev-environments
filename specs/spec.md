@@ -138,7 +138,17 @@ Manager module selection, with `EDITOR`/`VISUAL` defaulting to `nvim` when not
 otherwise set.
 
 The Monarch environment must include Node.js in its default shell, including
-the `npm` and `npx` commands provided by `pkgs.nodejs`.
+the `npm` and `npx` commands provided by Node.js.
+
+The Monarch Node.js, uv, Python 3.14, and CA bundle must come from a pinned
+package set containing the eMudhra compromise fixes. Both the composed shell
+and the individual Node.js, Python, and Pi shells must use these packages.
+The Monarch CLI wrapper must use the same patched uv and Python. Pi must use
+its upstream Node entry point with the patched Node.js runtime rather than
+an affected bundled Bun runtime. Monarch shells must select the patched CA
+bundle for system-trust clients, including when inherited container variables
+point to an older bundle. Docker's system trust store and other independently
+bundled clients remain outside this guarantee.
 
 The Monarch environment must include Herdr and OpenCode in its default shell.
 
