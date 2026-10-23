@@ -166,7 +166,8 @@ bootstrap, persistent XDG data/state, and package/config compatibility updates
 remain explicit operator actions. macOS runtime support, immutable config
 packaging, cold-offline bootstrap, and nv repository changes are out of scope.
 
-The Monarch default shell must exclude `nv` and its bundled tooling.
+The Monarch environment must exclude `nv` and its bundled tooling, including
+its optional shell, build check, and source input.
 
 The Monarch environment must include `bat` in its default shell.
 
