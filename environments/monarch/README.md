@@ -51,6 +51,12 @@ Agent state resolves under `$XDG_STATE_HOME`:
 - `EDITOR=nvim`
 - `VISUAL=nvim`
 
+## OpenCode
+
+The Monarch shell selects OpenCode v2 from the pinned `llm-agents` input.
+Run it with `opencode` or `opencode2`; both commands launch the same v2 binary.
+Re-enter the environment after updating the checkout to use the new package.
+
 ## TLS trust and runtime checks
 
 Monarch selects Node.js, uv, Python 3.14, and CA certificates from the pinned

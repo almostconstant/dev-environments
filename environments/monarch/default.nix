@@ -14,7 +14,7 @@ let
     "qpdf"
     "neovim"
     "codex"
-    "opencode"
+    "opencode2"
     "pi"
     "herdr"
     "dolt"

@@ -150,7 +150,9 @@ bundle for system-trust clients, including when inherited container variables
 point to an older bundle. Docker's system trust store and other independently
 bundled clients remain outside this guarantee.
 
-The Monarch environment must include Herdr and OpenCode in its default shell.
+The Monarch environment must include Herdr and OpenCode v2 in its default shell.
+OpenCode v2 must be available as both `opencode` and `opencode2` from the pinned
+`llm-agents` input. The default environment continues to select OpenCode v1.
 
 The default and Monarch environments must include the Hunk review CLI from
 their pinned `llm-agents` input in their default shells.
