@@ -128,6 +128,10 @@ nix run "$MONARCH_DEVENV_FLAKE#monarch-session-prepare"
 nix flake check "$MONARCH_DEVENV_FLAKE"
 ```
 
+The Monarch flake must not request binary cache settings through `nixConfig`.
+Operators must configure optional binary caches and their trusted public keys
+in the Nix daemon configuration.
+
 `monarch-session-prepare` must choose a platform-appropriate Home Manager target
 by default: `homeConfigurations.default` on `x86_64-linux`, and
 `homeConfigurations.${USER}@aarch64` on `aarch64-linux`. An explicit
