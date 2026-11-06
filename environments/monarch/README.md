@@ -51,6 +51,56 @@ Agent state resolves under `$XDG_STATE_HOME`:
 - `EDITOR=nvim`
 - `VISUAL=nvim`
 
+## Numtide binary cache
+
+The pinned `llm-agents` input selects the coding-agent packages. Numtide's
+binary cache can supply matching prebuilt outputs instead of local builds;
+it does not select or update package versions.
+
+Configure cache trust when provisioning the host or container, before entering
+the environment. This flake does not declare cache settings in `nixConfig`, and
+entering it alone does not enable Numtide on a fresh host.
+
+For native multi-user Nix, an administrator should add these settings to
+`/etc/nix/nix.conf` (or a file it includes), then restart `nix-daemon` so it
+loads the updated configuration:
+
+```ini
+extra-substituters = https://cache.numtide.com
+extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+```
+
+The `extra-` settings retain the default NixOS cache and signing key. Keep
+`require-sigs = true`; do not disable signature verification or add ordinary
+users to `trusted-users` to make substitutions work. These system-level
+settings let ordinary daemon clients use the cache without accepting
+flake-supplied configuration; `accept-flake-config` can remain `false`.
+
+The `monarch-docker-nix` image installs the same cache URL and public key in
+image-owned `/etc/nix/nix.conf`, outside the persisted `/nix` volume. This keeps
+retained store volumes from hiding updated image configuration. Native hosts
+need their own provisioning; the development flake does not perform it.
+
+Check the effective configuration as the normal development user:
+
+```bash
+nix config show | grep -E '^(substituters|trusted-public-keys|require-sigs|trusted-users|accept-flake-config) ='
+```
+
+Expect Numtide alongside `cache.nixos.org`, its signing key in
+`trusted-public-keys`, and `require-sigs = true`. No broad user trust or
+flake-config acceptance is needed. This checks configuration, not whether a
+specific output is cached. To check an exact output and its signature:
+
+```bash
+nix path-info --store https://cache.numtide.com /nix/store/<exact-output>
+nix store verify --store https://cache.numtide.com --no-contents /nix/store/<exact-output>
+```
+
+Cache coverage is not guaranteed. Missing outputs must be built locally (or by
+a configured remote builder); local overrides, such as Monarch's patched Pi
+runtime, may produce outputs that differ from upstream cached packages.
+
 ## OpenCode
 
 The Monarch shell selects OpenCode v2 from the pinned `llm-agents` input.
