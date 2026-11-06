@@ -24,9 +24,9 @@
       };
     };
 
-  flake.homeModules.pi = _: {
+  flake.homeModules.pi = { config, ... }: {
     home.sessionVariables = {
-      PI_CODING_AGENT_DIR = "$XDG_STATE_HOME/pi/agent";
+      PI_CODING_AGENT_DIR = "${config.xdg.stateHome}/pi/agent";
     };
   };
 }

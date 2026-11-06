@@ -24,9 +24,9 @@
       };
     };
 
-  flake.homeModules.claude = _: {
+  flake.homeModules.claude = { config, ... }: {
     home.sessionVariables = {
-      CLAUDE_CONFIG_DIR = "$XDG_STATE_HOME/claude";
+      CLAUDE_CONFIG_DIR = "${config.xdg.stateHome}/claude";
     };
   };
 }

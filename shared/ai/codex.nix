@@ -24,9 +24,9 @@
       };
     };
 
-  flake.homeModules.codex = _: {
+  flake.homeModules.codex = { config, ... }: {
     home.sessionVariables = {
-      CODEX_HOME = "$XDG_STATE_HOME/codex";
+      CODEX_HOME = "${config.xdg.stateHome}/codex";
     };
   };
 }
