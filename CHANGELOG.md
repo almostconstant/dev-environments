@@ -6,12 +6,19 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-12
+
 ### Added
 
 - Added **Squire** at `environments/squire`: an opt-in, Linux-only realm-tools
   environment without project toolchains or Home Manager activation. Monarch
   and the agent remain separately installed prerequisites. Includes a tool
   and CA-bundle smoke check; existing environments are unchanged.
+
+## [0.4.0] - 2026-11-12
+
+### Added
+
 - Added a `monarch` CLI wrapper and Python 3.14 to the Monarch shell. The wrapper
   runs live source at `/workspace/monarch-alpha`, keeps its uv environment under
   `$XDG_STATE_HOME/monarch-alpha/venv` by default, and disables Python downloads.
@@ -167,7 +174,9 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 - Optional `apps.<system>.havn-session-prepare` startup hook for havn sessions.
 - Repository maintenance scripts and documented validation workflow.
 
-[Unreleased]: https://codeberg.org/almostconstant/dev-environments/compare/v0.3.0...main
+[Unreleased]: https://codeberg.org/almostconstant/dev-environments/compare/v0.5.0...main
+[0.5.0]: https://codeberg.org/almostconstant/dev-environments/compare/v0.4.0...v0.5.0
+[0.4.0]: https://codeberg.org/almostconstant/dev-environments/compare/v0.3.0...v0.4.0
 [0.3.0]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.3.0
 [0.2.0]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.2.0
 [0.1.3]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.1.3
