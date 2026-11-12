@@ -6,26 +6,82 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-12
+
 ### Added
 
-- Added Neovim to the Monarch default shell and Home Manager module selection, with `EDITOR`/`VISUAL` defaulting to `nvim`.
+- Added a `monarch` CLI wrapper and Python 3.14 to the Monarch shell. The wrapper
+  runs live source at `/workspace/monarch-alpha`, keeps its uv environment under
+  `$XDG_STATE_HOME/monarch-alpha/venv` by default, and disables Python downloads.
+- Added Neovim, Node.js (including npm/npx), bat, Herdr, and OpenCode to the
+  Monarch default shell. `EDITOR` and `VISUAL` default to `nvim` when unset.
+- Added Mermaid CLI, Pandoc, Poppler command-line tools, and QPDF to the Monarch
+  default shell, alongside the existing Typst tools. Added ncurses for `clear`.
+- Added the Hunk review CLI to both default and Monarch shells, sourced from
+  their pinned `llm-agents` inputs.
+- Added a revision-pinned `nv` shell and command to the default environment on
+  Linux, without replacing `nvim` or changing editor defaults. Documented its
+  separate persistent configuration, plugin/parser setup, and update workflow
+  in `docs/nv.md`.
+- Added realm helper and user-local executable paths to Monarch Home Manager
+  sessions: `$MONARCH_REALM_ROOT/.monarch/bin` and `$HOME/.local/bin`.
+
+### Changed
+
+- **Neovim configuration is now realm-owned.** The shared Neovim shell supplies
+  the editor and language tools without injecting an `init.lua` or plugin
+  configuration. The `homeModules.neovim` name remains as an empty module for
+  composition compatibility; users must supply their own editor configuration.
+- **Monarch no longer manages global Git configuration through Home Manager.**
+  Each realm owns its configuration; Git, Delta, GnuPG, and GitHub CLI remain
+  available. The default environment's Git Home Manager selection is unchanged.
+- Monarch now selects **OpenCode v2**, available as both `opencode` and
+  `opencode2`. The default environment continues to select OpenCode v1.
+- Monarch lets `llm-agents` use its own pinned Nixpkgs input to align with
+  upstream binary-cache builds instead of forcing it to follow the environment's
+  unstable package set. Refreshed environment and coding-agent inputs, including
+  the packaged Beads and Dolt dependencies, across the development period.
+- **Numtide cache trust is host-managed.** The Monarch flake does not request
+  cache settings through `nixConfig`; configure the cache and signing key in
+  the Nix daemon before entering the environment. Added provisioning and
+  signature-verification guidance in `environments/monarch/README.md`.
+- Updated remote flake examples and changelog links to Codeberg, with explicit
+  tag, commit, and SSH reference examples.
 
 ### Fixed
 
-- Isolated Monarch's Node.js, uv, Python, and CA selection on a security-fixed
-  nixpkgs revision. Pi now runs on the selected Node.js instead of bundled Bun,
-  and Monarch shells select the corrected CA bundle over inherited container
-  settings. Added a live regression check for all 14 compromised eMudhra chains.
-- Configured Linux Python shells for the realm's `nix-ld` shim so standalone
+- `monarch-session-prepare` now selects the platform-appropriate Home Manager
+  target: `default` on x86_64 Linux and `${USER}@aarch64` on aarch64 Linux.
+  Explicit `MONARCH_HOME_MANAGER_TARGET` overrides still take precedence.
+- Resolved Home Manager agent state/cache exports from configured XDG paths
+  rather than relying on shell-variable export order. Added a clean-environment
+  regression script for generated session variables.
+- Configured Linux Python shells for the host's `nix-ld` shim so standalone
   manylinux executables installed by Python package managers can start.
-- Wrapped the Neovim dev shell binary with the plugin runtime required by the Home Manager Neovim config so LSP configs are available when it shadows the Home Manager
-  profile wrapper, and migrated the LSP setup to `vim.lsp.enable`.
+- Limited Bubblewrap to Linux so the shared core module remains evaluation-safe
+  on other supported systems.
+
+### Security
+
+- Selected Monarch's Node.js, uv, Python 3.14, and CA certificates from a pinned
+  Nixpkgs revision containing the eMudhra compromise fixes. The Monarch CLI
+  wrapper uses the selected uv/Python, and Pi uses the selected Node.js runtime
+  instead of bundled Bun. Composed and individual Node.js/Python/Pi shells
+  replace inherited CA-bundle settings with the selected bundle.
+- Added runtime/package checks and the network-dependent `check-monarch-tls`
+  app, which checks normal HTTPS and requires clients to reject all 14 published
+  compromised eMudhra chains. Re-enter updated environments to use the new
+  runtimes and trust stores; existing processes, host/container system trust,
+  existing virtual environments, and independently bundled clients are not
+  automatically remediated.
 
 ### Removed
 
 - Removed the optional nv shell, build check, and source input from Monarch;
   the default environment retains nv.
-- Removed repository-tracked Beads state and project-local Git hook configuration while keeping the Beads CLI available through Nix shells.
+- Removed repository-tracked Beads state, project-local Git hook configuration,
+  and Lefthook from the shared linters shell. Beads remains available through
+  Nix shells; validation runs explicitly through scripts and flake checks.
 
 ## [0.3.0] - 2026-06-08
 
@@ -109,7 +165,8 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 - Optional `apps.<system>.havn-session-prepare` startup hook for havn sessions.
 - Repository maintenance scripts and documented validation workflow.
 
-[Unreleased]: https://codeberg.org/almostconstant/dev-environments/compare/v0.3.0...main
+[Unreleased]: https://codeberg.org/almostconstant/dev-environments/compare/v0.4.0...main
+[0.4.0]: https://codeberg.org/almostconstant/dev-environments/compare/v0.3.0...v0.4.0
 [0.3.0]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.3.0
 [0.2.0]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.2.0
 [0.1.3]: https://codeberg.org/almostconstant/dev-environments/src/tag/v0.1.3
