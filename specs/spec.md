@@ -65,6 +65,26 @@ Composition membership is defined directly in each environment entrypoint.
 
 `environments/default/default.nix` must validate composition references before building the composed shell. Missing `devShells.<name>` references are treated as configuration errors and fail with a clear message.
 
+## Experimental Realm Baseline
+
+`environments/realm/` is an opt-in, Linux-only experiment. It must not change
+existing default or Monarch environments or activate Home Manager.
+
+It provides basic shell, filesystem, search, JSON, Git/GitHub, SSH, signing, and
+HTTPS tools through `devShells.default`. It must use `mkShellNoCC`, one pinned
+Nixpkgs package set containing the eMudhra trust-store fixes, and an explicit
+local package list. Its shell must select that package set's CA bundle even
+when inherited certificate variables point elsewhere.
+
+Monarch and the agent are separately provisioned prerequisites in this first
+experiment. The environment must not run a source checkout or install either
+at shell entry. Project toolchains, editors, document tools, automatic scope
+activation, and registry overrides are out of scope. Repository-owned setup
+remains authoritative; optional province setup covers integration gaps.
+
+A smoke check must run the baseline commands with only the declared tool paths
+and check that the shell selects the intended certificate bundle.
+
 ## Home Manager Model
 
 Home Manager is assembled per environment (not globally at repo root).
