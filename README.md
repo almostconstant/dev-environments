@@ -46,6 +46,13 @@ nix develop "git+https://codeberg.org/almostconstant/dev-environments.git?rev=<c
 
 See `docs/user-guide.md` for cross-repo usage patterns and how to create additional environment entrypoints.
 
+## Experimental realm baseline
+
+`environments/realm/` is a small, opt-in realm-operations environment without
+project toolchains or Home Manager activation. Monarch and the agent remain
+separately installed prerequisites. See its [README](environments/realm/README.md)
+for usage, dependency ownership, and limitations.
+
 ## Monarch Alpha
 
 Use the Monarch environment flake:

@@ -8,6 +8,8 @@ Current entrypoints:
 
 - `default/` — broad default development environment.
 - `monarch/` — Monarch Alpha agent-workspace environment with `monarch-session-prepare`.
+- `realm/` — experimental minimal realm tools; no Home Manager or project toolchains.
+  See [its README](realm/README.md) for separately installed prerequisites.
 
 Each environment directory (for example `default/`) should contain:
 
@@ -18,13 +20,14 @@ Each environment directory (for example `default/`) should contain:
 ## Creating a new environment
 
 1. Create `environments/<name>/`.
-2. Add `flake.nix` and import shared modules as plain path:
+2. Add `flake.nix`. Import shared modules when needed, for example:
 
 ```nix
 (inputs.import-tree.matchNot ".*flake.*" ../../shared)
 ```
 
-3. Add `default.nix` with a `defaultProfile` list and a missing-shell guard.
+3. Add `default.nix` with explicit composition. When composing named shared
+   shells, use a `defaultProfile` list and a missing-shell guard.
 4. Generate lock files:
 
 ```bash
