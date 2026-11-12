@@ -65,9 +65,9 @@ Composition membership is defined directly in each environment entrypoint.
 
 `environments/default/default.nix` must validate composition references before building the composed shell. Missing `devShells.<name>` references are treated as configuration errors and fail with a clear message.
 
-## Experimental Realm Baseline
+## Squire — Experimental Realm Baseline
 
-`environments/realm/` is an opt-in, Linux-only experiment. It must not change
+Squire (`environments/squire/`) is an opt-in, Linux-only experiment. It must not change
 existing default or Monarch environments or activate Home Manager.
 
 It provides basic shell, filesystem, search, JSON, Git/GitHub, SSH, signing, and

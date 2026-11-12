@@ -1,6 +1,6 @@
-# Experimental realm baseline
+# Squire
 
-A small, opt-in environment for realm operations. It does not replace
+A small, opt-in environment for Monarch realm operations. It does not replace
 `environments/monarch` or change any realm configuration.
 
 ## Try it
@@ -8,9 +8,9 @@ A small, opt-in environment for realm operations. It does not replace
 From this checkout:
 
 ```bash
-nix develop ./environments/realm
+nix develop ./environments/squire
 # Or run a command without entering an interactive shell:
-nix develop ./environments/realm --command git --version
+nix develop ./environments/squire --command git --version
 ```
 
 Supported systems: x86_64 Linux and aarch64 Linux.
@@ -44,7 +44,7 @@ bundle. Other inherited tools and variables can remain available:
 ## Validate
 
 ```bash
-nix flake check ./environments/realm
+nix flake check ./environments/squire
 ```
 
 The smoke check uses only the declared tool paths, resolves the baseline

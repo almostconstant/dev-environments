@@ -1,5 +1,5 @@
 {
-  description = "Experimental minimal realm-operations environment";
+  description = "Squire: experimental minimal realm-operations environment";
 
   inputs = {
     # Reuse the Monarch security pin for the eMudhra trust-store fixes.
