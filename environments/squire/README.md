@@ -18,8 +18,13 @@ Supported systems: x86_64 Linux and aarch64 Linux.
 The baseline supplies Bash, filesystem/archive tools, search, jq, Git, GitHub
 CLI, SSH, GnuPG, curl, and CA certificates. It deliberately omits compilers,
 project language runtimes, editors, document tools, and Home Manager activation.
-It uses one pinned Nixpkgs revision with the same CA fixes selected by the
-Monarch environment.
+It uses one lockfile-pinned revision of `nixpkgs-unstable`, which now includes
+the eMudhra CA fixes. To refresh the package set from the repository root:
+
+```bash
+nix flake update --flake ./environments/squire nixpkgs
+nix flake check ./environments/squire
+```
 
 **Prerequisites:** Nix, Monarch, and your chosen agent are provisioned
 separately. Keep Monarch on the host PATH and maintain it with the standalone

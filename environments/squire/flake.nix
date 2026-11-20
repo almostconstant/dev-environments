@@ -2,8 +2,7 @@
   description = "Squire: experimental minimal realm-operations environment";
 
   inputs = {
-    # Reuse the Monarch security pin for the eMudhra trust-store fixes.
-    nixpkgs.url = "github:NixOS/nixpkgs/8e22aec24d4780569062db1ffd18a0ac69219b21";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
   };
 

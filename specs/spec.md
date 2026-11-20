@@ -71,10 +71,11 @@ Squire (`environments/squire/`) is an opt-in, Linux-only experiment. It must not
 existing default or Monarch environments or activate Home Manager.
 
 It provides basic shell, filesystem, search, JSON, Git/GitHub, SSH, signing, and
-HTTPS tools through `devShells.default`. It must use `mkShellNoCC`, one pinned
-Nixpkgs package set containing the eMudhra trust-store fixes, and an explicit
-local package list. Its shell must select that package set's CA bundle even
-when inherited certificate variables point elsewhere.
+HTTPS tools through `devShells.default`. It must use `mkShellNoCC`, one
+lockfile-pinned package set from `nixpkgs-unstable` containing the eMudhra
+trust-store fixes, and an explicit local package list. Its shell must select
+that package set's CA bundle even when inherited certificate variables point
+elsewhere.
 
 Monarch and the agent are separately provisioned prerequisites in this first
 experiment. The environment must not run a source checkout or install either
