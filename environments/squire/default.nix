@@ -1,7 +1,22 @@
-_: {
+{ inputs, ... }:
+{
   perSystem =
-    { pkgs, self', ... }:
+    {
+      pkgs,
+      self',
+      system,
+      ...
+    }:
     let
+      inherit (inputs.llm-agents.packages.${system}) codex opencode2;
+      # Use Node from the same Nixpkgs revision as the CA bundle.
+      pi = inputs.llm-agents.packages.${system}.pi.override {
+        useBun = false;
+        buildNpmPackage = pkgs.buildNpmPackage.override { nodejs = pkgs.nodejs_22; };
+      };
+      opencode = pkgs.writeShellScriptBin "opencode" ''
+        exec ${opencode2}/bin/opencode2 "$@"
+      '';
       tools = with pkgs; [
         bashInteractive
         coreutils
@@ -20,6 +35,10 @@ _: {
         gnupg
         curl
         cacert
+        pi
+        codex
+        opencode2
+        opencode
       ];
       trust = ''
         export SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt
@@ -34,6 +53,7 @@ _: {
 
       checks.realm-tools = pkgs.runCommand "realm-tools" { } ''
         export PATH=${pkgs.lib.makeBinPath tools}
+        export HOME="$TMPDIR"
         export SSL_CERT_FILE=/stale/ca-bundle.crt
         export NIX_SSL_CERT_FILE=/stale/nix-ca-bundle.crt
         . ${pkgs.writeText "realm-shell-hook" self'.devShells.default.shellHook}
@@ -44,6 +64,10 @@ _: {
 
         git --version
         curl --version
+        pi --version
+        codex --version
+        opencode2 --version
+        opencode --version
         printf '{"realm":true}' | jq -e '.realm == true'
         test -s "$SSL_CERT_FILE"
         test "$SSL_CERT_FILE" = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"

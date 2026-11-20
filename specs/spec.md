@@ -77,14 +77,18 @@ trust-store fixes, and an explicit local package list. Its shell must select
 that package set's CA bundle even when inherited certificate variables point
 elsewhere.
 
-Monarch and the agent are separately provisioned prerequisites in this first
-experiment. The environment must not run a source checkout or install either
-at shell entry. Project toolchains, editors, document tools, automatic scope
-activation, and registry overrides are out of scope. Repository-owned setup
-remains authoritative; optional province setup covers integration gaps.
+Squire must provide Pi, Codex, and OpenCode v2 from a lockfile-pinned
+`llm-agents` input. OpenCode v2 must be available as both `opencode` and
+`opencode2`. Pi must use its Node entry point and a Node runtime from Squire's
+Nixpkgs package set so it gets the eMudhra trust-store fixes. Monarch remains
+a separately provisioned prerequisite. The shell must not run a Monarch
+source checkout or install tools at shell entry. Project toolchains, editors,
+document tools, automatic scope activation, and registry overrides are out of
+scope. Repository-owned setup remains authoritative; optional province setup
+covers integration gaps.
 
-A smoke check must run the baseline commands with only the declared tool paths
-and check that the shell selects the intended certificate bundle.
+A smoke check must run the baseline commands and harness version commands with
+only the declared tool paths, and verify the selected certificate bundle.
 
 ## Home Manager Model
 

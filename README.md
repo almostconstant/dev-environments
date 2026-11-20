@@ -49,9 +49,9 @@ See `docs/user-guide.md` for cross-repo usage patterns and how to create additio
 ## Squire — experimental realm baseline
 
 Squire (`environments/squire/`) is a small, opt-in realm-operations environment without
-project toolchains or Home Manager activation. Monarch and the agent remain
-separately installed prerequisites. See its [README](environments/squire/README.md)
-for usage, dependency ownership, and limitations.
+project toolchains or Home Manager activation. It includes Pi, Codex, and
+OpenCode v2; Monarch remains a separately installed prerequisite. See the
+[Squire README](environments/squire/README.md) for usage and limitations.
 
 ## Monarch Alpha
 

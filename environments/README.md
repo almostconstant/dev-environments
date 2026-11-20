@@ -8,7 +8,7 @@ Current entrypoints:
 
 - `default/` — broad default development environment.
 - `monarch/` — Monarch Alpha agent-workspace environment with `monarch-session-prepare`.
-- `squire/` — experimental minimal realm tools; no Home Manager or project toolchains.
+- `squire/` — minimal realm tools and coding agents; no Home Manager or project toolchains.
   See [its README](squire/README.md) for separately installed prerequisites.
 
 Each environment directory (for example `default/`) should contain:
