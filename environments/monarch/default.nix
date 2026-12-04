@@ -29,7 +29,7 @@ in
     {
       self',
       pkgs,
-      monarchSecurity,
+      pkgsUnstable,
       ...
     }:
     let
@@ -58,7 +58,7 @@ in
         export UV_LINK_MODE="''${UV_LINK_MODE:-copy}"
         export UV_PYTHON_DOWNLOADS=never
 
-        exec ${monarchSecurity.uv}/bin/uv --project "$project_root" run --no-dev --python ${monarchSecurity.python314}/bin/python3.14 monarch "$@"
+        exec ${pkgsUnstable.uv}/bin/uv --project "$project_root" run --no-dev --python ${pkgsUnstable.python314}/bin/python3.14 monarch "$@"
       '';
       missingShells = builtins.filter (name: !(builtins.hasAttr name self'.devShells)) defaultProfile;
     in
@@ -87,9 +87,9 @@ in
                 monarchCli
               ]
               ++ [
-                monarchSecurity.cacert
-                monarchSecurity.python314
-                monarchSecurity.uv
+                pkgsUnstable.cacert
+                pkgsUnstable.python314
+                pkgsUnstable.uv
               ];
 
             shellHook = ''
@@ -111,7 +111,7 @@ in
                 fi
               done
 
-              export SSL_CERT_FILE=${monarchSecurity.cacert}/etc/ssl/certs/ca-bundle.crt
+              export SSL_CERT_FILE=${pkgsUnstable.cacert}/etc/ssl/certs/ca-bundle.crt
               export NIX_SSL_CERT_FILE="$SSL_CERT_FILE"
 
               if [ -n "''${HOME:-}" ]; then
@@ -160,7 +160,7 @@ in
         ${pkgs.gnugrep}/bin/grep -F '${monarchProjectRoot}' "$script" >/dev/null
         ${pkgs.gnugrep}/bin/grep -F 'UV_PROJECT_ENVIRONMENT' "$script" >/dev/null
         ${pkgs.gnugrep}/bin/grep -F 'UV_PYTHON_DOWNLOADS=never' "$script" >/dev/null
-        ${pkgs.coreutils}/bin/test -x "${monarchSecurity.python314}/bin/python3.14"
+        ${pkgs.coreutils}/bin/test -x "${pkgsUnstable.python314}/bin/python3.14"
 
         touch "$out"
       '';

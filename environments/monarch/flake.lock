@@ -162,29 +162,13 @@
         "type": "github"
       }
     },
-    "nixpkgs-security": {
-      "locked": {
-        "lastModified": 1792748123,
-        "narHash": "sha256-J65KuWgu5h7GFuSMkTa+QtRFJmBLYB4ceaP1FH6V62I=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "8e22aec24d4780569062db1ffd18a0ac69219b21",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "8e22aec24d4780569062db1ffd18a0ac69219b21",
-        "type": "github"
-      }
-    },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1793826729,
-        "narHash": "sha256-D5H7H+qMoTGI/jJtxKP4u7BdjkFnUyhOovTrf3pTOr0=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "6dadaf4375be35033e1c84395adbd53ff5fded96",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -217,7 +201,6 @@
         "import-tree": "import-tree",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-security": "nixpkgs-security",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }
     },

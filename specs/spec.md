@@ -169,9 +169,10 @@ otherwise set.
 The Monarch environment must include Node.js in its default shell, including
 the `npm` and `npx` commands provided by Node.js.
 
-The Monarch Node.js, uv, Python 3.14, and CA bundle must come from a pinned
-package set containing the eMudhra compromise fixes. Both the composed shell
-and the individual Node.js, Python, and Pi shells must use these packages.
+The Monarch Node.js, uv, Python 3.14, and CA bundle must come from the
+lockfile-pinned `nixpkgs-unstable` input and retain the eMudhra compromise fixes.
+Both the composed shell and the individual Node.js, Python, and Pi shells
+must use these packages.
 The Monarch CLI wrapper must use the same patched uv and Python. Pi must use
 its upstream Node entry point with the patched Node.js runtime rather than
 an affected bundled Bun runtime. Monarch shells must select the patched CA

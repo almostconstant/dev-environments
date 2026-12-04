@@ -109,8 +109,9 @@ Re-enter the environment after updating the checkout to use the new package.
 
 ## TLS trust and runtime checks
 
-Monarch selects Node.js, uv, Python 3.14, and CA certificates from the pinned
-`nixpkgs-security` input in `flake.nix`. Other package selections are unchanged.
+Monarch selects Node.js, uv, Python 3.14, and CA certificates from the same
+lockfile-pinned `nixpkgs-unstable` input as Neovim. Refresh that input to pick up
+runtime and trust-store fixes, then run the checks below.
 Pi uses its upstream Node entry point on the selected Node.js runtime instead
 of the bundled Bun executable. Python uses the selected external CA bundle;
 its version alone does not determine whether its trust store is safe.

@@ -4,8 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    # Channel tips lag the eMudhra fixes; isolate the patched runtime packages.
-    nixpkgs-security.url = "github:NixOS/nixpkgs/8e22aec24d4780569062db1ffd18a0ac69219b21";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
     home-manager = {

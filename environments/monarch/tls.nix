@@ -3,17 +3,17 @@
   perSystem =
     {
       pkgs,
+      pkgsUnstable,
       system,
       self',
       ...
     }:
     let
-      security = inputs.nixpkgs-security.legacyPackages.${system};
-      node = security.nodejs_22;
-      ca = security.cacert;
+      node = pkgsUnstable.nodejs_22;
+      ca = pkgsUnstable.cacert;
       pi = inputs.llm-agents.packages.${system}.pi.override {
         useBun = false;
-        buildNpmPackage = security.buildNpmPackage.override { nodejs = node; };
+        buildNpmPackage = pkgsUnstable.buildNpmPackage.override { nodejs = node; };
       };
       trust = ''
         export SSL_CERT_FILE=${ca}/etc/ssl/certs/ca-bundle.crt
@@ -21,8 +21,6 @@
       '';
     in
     {
-      _module.args.monarchSecurity = security;
-
       devShells.node = lib.mkForce (
         pkgs.mkShell {
           packages = [
@@ -35,8 +33,8 @@
       devShells.python = lib.mkForce (
         pkgs.mkShell {
           packages = [
-            security.python314
-            security.uv
+            pkgsUnstable.python314
+            pkgsUnstable.uv
             ca
           ];
           shellHook = trust + ''
@@ -66,11 +64,11 @@
 
       checks.monarch-tls-runtimes =
         assert lib.versionAtLeast node.version "22.23.4";
-        assert lib.versionAtLeast security.uv.version "0.13.4";
+        assert lib.versionAtLeast pkgsUnstable.uv.version "0.13.4";
         assert lib.versionAtLeast ca.version "3.131.1";
         assert builtins.elem node self'.devShells.default.nativeBuildInputs;
-        assert builtins.elem security.uv self'.devShells.default.nativeBuildInputs;
-        assert builtins.elem security.python314 self'.devShells.default.nativeBuildInputs;
+        assert builtins.elem pkgsUnstable.uv self'.devShells.default.nativeBuildInputs;
+        assert builtins.elem pkgsUnstable.python314 self'.devShells.default.nativeBuildInputs;
         assert builtins.elem pi self'.devShells.default.nativeBuildInputs;
         pkgs.runCommand "monarch-tls-runtimes" { } ''
           ${pkgs.gnugrep}/bin/grep -F '${node}/bin/node' '${pi}/bin/.pi-wrapped'
@@ -99,8 +97,8 @@
         name = "monarch-tls-tools";
         paths = [
           node
-          security.python314
-          security.uv
+          pkgsUnstable.python314
+          pkgsUnstable.uv
           pi
           ca
         ];
