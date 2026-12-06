@@ -201,7 +201,7 @@ packaging, cold-offline bootstrap, and nv repository changes are out of scope.
 The Monarch environment must exclude `nv` and its bundled tooling, including
 its optional shell, build check, and source input.
 
-The Monarch environment must include `bat` in its default shell.
+The Monarch environment must include `bat` and `fd` in its default shell.
 
 The Monarch environment must provide the `clear` command from `pkgs.ncurses` in its default shell.
 

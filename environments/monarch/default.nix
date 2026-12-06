@@ -84,6 +84,7 @@ in
                 openssh
                 gnupg
                 bat
+                fd
                 monarchCli
               ]
               ++ [
