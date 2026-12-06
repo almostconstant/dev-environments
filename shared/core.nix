@@ -17,7 +17,7 @@
             tree
             unzip
           ]
-          ++ lib.optionals pkgs.stdenv.isLinux [
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             bubblewrap
             iputils
           ];

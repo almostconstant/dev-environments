@@ -43,7 +43,7 @@
       "..." = "cd ../..;pwd";
       "...." = "cd ../../..;pwd";
     }
-    // lib.optionalAttrs pkgs.stdenv.isLinux {
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       ls = "ls --color=auto";
     };
 
