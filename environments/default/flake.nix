@@ -15,7 +15,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     nv = {
-      url = "git+https://codeberg.org/almostconstant/nv.git?rev=9edb3bc0a133411e0adfdf5b22456541e8492d88";
+      url = "git+https://github.com/almostconstant/nv.git?rev=d95bd4d34ce28dd78cbdaf2b28f163df52c9d3de";
       flake = false;
     };
   };

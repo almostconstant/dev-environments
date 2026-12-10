@@ -186,15 +186,15 @@
         "lastModified": 1789637778,
         "narHash": "sha256-Uc3CfuQpOcgsbvzZyoz3kAxOVpwv9WuakUkWkcJXpbc=",
         "ref": "refs/heads/main",
-        "rev": "9edb3bc0a133411e0adfdf5b22456541e8492d88",
+        "rev": "d95bd4d34ce28dd78cbdaf2b28f163df52c9d3de",
         "revCount": 51,
         "type": "git",
-        "url": "https://codeberg.org/almostconstant/nv.git"
+        "url": "https://github.com/almostconstant/nv.git"
       },
       "original": {
-        "rev": "9edb3bc0a133411e0adfdf5b22456541e8492d88",
+        "rev": "d95bd4d34ce28dd78cbdaf2b28f163df52c9d3de",
         "type": "git",
-        "url": "https://codeberg.org/almostconstant/nv.git"
+        "url": "https://github.com/almostconstant/nv.git"
       }
     },
     "root": {

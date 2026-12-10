@@ -5,8 +5,8 @@ Supported Linux default shells provide `nv` alongside minimal
 `nv` is explicit: `EDITOR` and `VISUAL` still default to `nvim`.
 
 The environment pins nv revision
-`9edb3bc0a133411e0adfdf5b22456541e8492d88` in each environment flake and uses
-that revision's `nv.nix`, injecting each environment's pinned
+`d95bd4d34ce28dd78cbdaf2b28f163df52c9d3de` in the default environment flake and
+uses that revision's `nv.nix`, injecting the environment's pinned
 `nixpkgs-unstable`. The package contract rejects any injected Neovim outside
 its supported 0.12 series and supplies Neovim plus external tools; it does not
 include the Lua configuration. Update nv and `nixpkgs-unstable` together when
@@ -26,11 +26,11 @@ Persisting `${XDG_CACHE_HOME:-$HOME/.cache}/nv` avoids rebuilding disposable
 cache but is optional. Create the checkout and symlink manually:
 
 ```bash
-NV_REV=9edb3bc0a133411e0adfdf5b22456541e8492d88
+NV_REV=d95bd4d34ce28dd78cbdaf2b28f163df52c9d3de
 NV_CHECKOUT=${NV_CHECKOUT:-$HOME/.local/src/nv}
 config=${XDG_CONFIG_HOME:-$HOME/.config}/nv
 
-git clone https://codeberg.org/almostconstant/nv.git "$NV_CHECKOUT"
+git clone https://github.com/almostconstant/nv.git "$NV_CHECKOUT"
 git -C "$NV_CHECKOUT" checkout "$NV_REV"
 
 if [ -e "$config" ] || [ -L "$config" ]; then
@@ -68,11 +68,11 @@ support.
 Package and configuration revisions must remain compatible:
 
 1. Choose and inspect one nv revision, including its `nv.nix` changes.
-2. Change the `nv.url` revision in both environment `flake.nix` files.
-3. Run `nix flake lock --update-input nv` in both environment directories.
+2. Change the `nv.url` revision in `environments/default/flake.nix`.
+3. Run `nix flake update nv --flake ./environments/default` from the repository root.
 4. Fetch and check out the same revision in the persistent checkout.
-5. Run both environment flake checks, then rerun plugin/parser initialization
+5. Run the default environment flake checks, then rerun plugin/parser initialization
    and a configured `nv --headless +qa` startup before using the new revision.
 
-Commit both lock files with the source-pin change. Never overwrite local checkout
+Commit the lock file with the source-pin change. Never overwrite local checkout
 changes; commit, stash, or discard them explicitly before switching revisions.
