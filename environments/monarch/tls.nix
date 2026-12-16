@@ -72,8 +72,9 @@
         assert builtins.elem pi self'.devShells.default.nativeBuildInputs;
         pkgs.runCommand "monarch-tls-runtimes" { } ''
           ${pkgs.gnugrep}/bin/grep -F '${node}/bin/node' '${pi}/bin/.pi-wrapped'
-          ${pkgs.gnugrep}/bin/grep -F 'export SSL_CERT_FILE=${ca}/etc/ssl/certs/ca-bundle.crt' \
-            ${pkgs.writeText "monarch-shell-hook" self'.devShells.default.shellHook}
+          hook=${pkgs.writeText "monarch-shell-hook" self'.devShells.default.shellHook}
+          ${pkgs.bash}/bin/bash -n "$hook"
+          ${pkgs.gnugrep}/bin/grep -F 'export SSL_CERT_FILE=${ca}/etc/ssl/certs/ca-bundle.crt' "$hook"
           ${pi}/bin/pi --version
           touch "$out"
         '';

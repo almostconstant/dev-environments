@@ -142,7 +142,7 @@ in
                 "''${XDG_STATE_HOME:-}" \
                 "''${PI_CODING_AGENT_DIR:-}" \
                 "''${CODEX_HOME:-}" \
-                "''${GH_CONFIG_DIR:-}" \
+                "''${GH_CONFIG_DIR:-}"
               do
                 if [ -n "$state_dir" ] && [ ! -d "$state_dir" ]; then
                   mkdir -p "$state_dir" >/dev/null 2>&1 || true
