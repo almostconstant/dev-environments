@@ -24,8 +24,7 @@
       "${config.xdg.stateHome}" \
       "${config.xdg.stateHome}/pi/agent" \
       "${config.xdg.stateHome}/codex" \
-      "${config.xdg.stateHome}/gh" \
-      "${config.xdg.stateHome}/claude"
+      "${config.xdg.stateHome}/gh"
   '';
 
   programs.readline.extraConfig = ''

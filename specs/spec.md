@@ -201,6 +201,9 @@ packaging, cold-offline bootstrap, and nv repository changes are out of scope.
 The Monarch environment must exclude `nv` and its bundled tooling, including
 its optional shell, build check, and source input.
 
+The Monarch environment must not expose Claude Code or GitHub Copilot CLI
+shells or configure their state.
+
 The Monarch environment must include `bat` and `fd` in its default shell.
 
 The Monarch environment must provide the `clear` command from `pkgs.ncurses` in its default shell.
@@ -208,8 +211,8 @@ The Monarch environment must provide the `clear` command from `pkgs.ncurses` in 
 The Monarch environment must include Mermaid CLI, Pandoc, Typst, Poppler command-line tools, and QPDF in its default shell.
 
 The Monarch environment must keep persistent tool state below XDG locations and
-provides non-overriding defaults for `PI_CODING_AGENT_DIR`, `CODEX_HOME`,
-`GH_CONFIG_DIR`, and `CLAUDE_CONFIG_DIR` below `$XDG_STATE_HOME`.
+provide non-overriding defaults for `PI_CODING_AGENT_DIR`, `CODEX_HOME`, and
+`GH_CONFIG_DIR` below `$XDG_STATE_HOME`.
 
 The Monarch environment must include `$MONARCH_REALM_ROOT/.monarch/bin` and
 `$HOME/.local/bin` on `PATH` so realm-local helpers, user-local tools, and

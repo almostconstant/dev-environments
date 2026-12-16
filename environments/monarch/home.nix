@@ -11,7 +11,6 @@ let
     "gh"
     "pi"
     "codex"
-    "claude"
   ];
 
   missingHomeModules = builtins.filter (

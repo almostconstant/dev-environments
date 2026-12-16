@@ -126,14 +126,13 @@ in
                 : "''${PI_CODING_AGENT_DIR:=$XDG_STATE_HOME/pi/agent}"
                 : "''${CODEX_HOME:=$XDG_STATE_HOME/codex}"
                 : "''${GH_CONFIG_DIR:=$XDG_STATE_HOME/gh}"
-                : "''${CLAUDE_CONFIG_DIR:=$XDG_STATE_HOME/claude}"
               fi
 
               : "''${EDITOR:=nvim}"
               : "''${VISUAL:=$EDITOR}"
 
               export XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME
-              export PI_CODING_AGENT_DIR CODEX_HOME GH_CONFIG_DIR CLAUDE_CONFIG_DIR
+              export PI_CODING_AGENT_DIR CODEX_HOME GH_CONFIG_DIR
               export EDITOR VISUAL
 
               for state_dir in \
@@ -144,7 +143,6 @@ in
                 "''${PI_CODING_AGENT_DIR:-}" \
                 "''${CODEX_HOME:-}" \
                 "''${GH_CONFIG_DIR:-}" \
-                "''${CLAUDE_CONFIG_DIR:-}"
               do
                 if [ -n "$state_dir" ] && [ ! -d "$state_dir" ]; then
                   mkdir -p "$state_dir" >/dev/null 2>&1 || true

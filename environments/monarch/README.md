@@ -47,7 +47,6 @@ Agent state resolves under `$XDG_STATE_HOME`:
 - `PI_CODING_AGENT_DIR=$XDG_STATE_HOME/pi/agent`
 - `CODEX_HOME=$XDG_STATE_HOME/codex`
 - `GH_CONFIG_DIR=$XDG_STATE_HOME/gh`
-- `CLAUDE_CONFIG_DIR=$XDG_STATE_HOME/claude`
 - `EDITOR=nvim`
 - `VISUAL=nvim`
 

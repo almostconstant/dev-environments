@@ -19,7 +19,7 @@
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        (inputs.import-tree.matchNot ".*(flake|/editors/nv\\.nix).*" ../../shared)
+        (inputs.import-tree.matchNot ".*(flake|/editors/nv\\.nix|/ai/(claude|copilot)\\.nix).*" ../../shared)
         ./home-modules.nix
         ./home.nix
         ./default.nix
