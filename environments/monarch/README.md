@@ -120,17 +120,8 @@ The composed shell and the Node.js, Python, and Pi shells replace inherited
 Re-enter the environment after updating the checkout; existing processes keep
 their old executables and trust stores.
 
-Run the network-dependent regression check without activating Home Manager:
-
-```bash
-nix run ./environments/monarch#check-monarch-tls
-```
-
-This checks normal HTTPS and requires curl, Node, Pi's actual Node runtime,
-Python, and uv to reject all 14 published compromised eMudhra chains with
-certificate errors. DNS failures and timeouts fail the check, rather than
-counting as successful rejection. The uv check reads public package metadata;
-it does not install packages.
+Run `nix flake check ./environments/monarch` to verify the runtime versions,
+Pi's Node wrapper, and the shell's CA bundle configuration.
 
 This does not remediate Docker's system profile, existing virtual environments,
 third-party CA bundles such as certifi, or other standalone coding agents.

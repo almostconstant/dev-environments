@@ -78,31 +78,5 @@
           ${pi}/bin/pi --version
           touch "$out"
         '';
-
-      apps.check-monarch-tls = {
-        type = "app";
-        meta.description = "Check Monarch clients against all 14 compromised eMudhra chains";
-        program = lib.getExe self'.packages.check-monarch-tls;
-      };
-
-      packages.check-monarch-tls = pkgs.writeShellApplication {
-        name = "check-monarch-tls";
-        runtimeInputs = [
-          self'.packages.monarch-tls-tools
-          pkgs.curl
-        ];
-        text = trust + builtins.readFile ../../scripts/check-monarch-tls.sh;
-      };
-
-      packages.monarch-tls-tools = pkgs.symlinkJoin {
-        name = "monarch-tls-tools";
-        paths = [
-          node
-          pkgsUnstable.python314
-          pkgsUnstable.uv
-          pi
-          ca
-        ];
-      };
     };
 }
